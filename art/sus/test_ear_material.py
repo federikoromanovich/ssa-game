@@ -60,8 +60,8 @@ def sample_skin(model, png, factor):
     colours = model.vectors(part, "COLOR_0")
     for (x, y, z), (u, v), tint in zip(positions, coords, colours):
         # Exclude hair and jaw when measuring the skin just ahead of the ear.
-        ear = v > .75
-        if not ear and not (.065 <= abs(x) <= .074 and 1.685 <= y <= 1.710 and .008 <= z <= .018):
+        ear = abs(x) > .075 and 1.679 < y < 1.73 and -.031 < z < .010
+        if not ear and not (.062 <= abs(x) <= .073 and 1.675 <= y <= 1.723 and .010 <= z <= .035):
             continue
         if not (0 <= u < 1 and 0 <= v < 1):
             raise ValueError(f"Outside the skin atlas: {(u, v)}")

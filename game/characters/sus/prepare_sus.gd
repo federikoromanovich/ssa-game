@@ -1,7 +1,9 @@
 @tool
 extends EditorScenePostImport
 
-# COLOR_0 contains linear contact shadows. The skin texture supplies the hue.
+const SkinProfile := preload("res://characters/skin_profile.gd")
+
+# Linear vertex colours supply hair and iris pigment. The head uses a PBR atlas.
 func _post_import(scene: Node) -> Object:
 	for instance in scene.find_children("*", "MeshInstance3D", true, false):
 		var mesh: Mesh = instance.mesh
@@ -14,4 +16,11 @@ func _post_import(scene: Node) -> Object:
 				material.vertex_color_is_srgb = false
 			if material.albedo_texture:
 				material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			# Limit the skin profile to articulated faces. Mobile cannot load a
+			# serialized Forward+ transmission material, even before first draw.
+			if instance.name == &"Head" and i == 0 and instance.find_blend_shape_by_name(&"JawOpen") >= 0:
+				material.backlight_enabled = true
+				material.backlight = Color(0.12, 0.047, 0.023)
+				if not instance.get_script():
+					instance.set_script(SkinProfile)
 	return scene

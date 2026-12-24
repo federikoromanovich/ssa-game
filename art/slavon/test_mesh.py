@@ -32,7 +32,11 @@ def inspect(path):
     count = 0
     low, high = math.inf, -math.inf
     head = False
-    for part in gltf["meshes"]:
+    for node in gltf["nodes"]:
+        if "mesh" not in node:
+            continue
+        part = gltf["meshes"][node["mesh"]]
+        dy = node.get("translation", [0,0,0])[1]
         for primitive in part["primitives"]:
             attributes = primitive["attributes"]
             name = gltf["materials"][primitive["material"]]["name"]
@@ -40,8 +44,8 @@ def inspect(path):
             norms = values(attributes["NORMAL"])
             indices = [i for i, in values(primitive["indices"])]
             assert len(norms) == len(points) and len(indices) % 3 == 0
-            low = min(low, min(p[1] for p in points))
-            high = max(high, max(p[1] for p in points))
+            low = min(low, dy + min(p[1] for p in points))
+            high = max(high, dy + max(p[1] for p in points))
             collapsed = flipped = 0
             is_skin = part["name"] == "Head"
             if is_skin:

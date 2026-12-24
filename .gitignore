@@ -15,3 +15,5 @@ __pycache__/
 /art/sus/Sus.html
 # Stored in cloud/ as two verified parts for GitHub.
 /game/locations/foodcourt/restaurant.glb
+
+/art/faces/*.html

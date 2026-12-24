@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url=../Faces.html" data-source-only>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>{{title}} · Скульптура лица · С.С.А</title>
+<style>{{style}}</style>
+</head>
+<body>
+<main>
+<header>
+<h1><span>С.С.А</span>Студия лиц</h1>
+<div role="group" class="actors" aria-label="Персонаж">{{actor0}}{{actor1}}</div>
+<div role="group" class="mode" aria-label="Материал">
+<button data-clay="false"><i class="skin"></i>Материалы</button>
+<button data-clay="true"><i></i>Глина</button>
+</div>
+</header>
+<section class="viewport" aria-label="Просмотр модели">
+<canvas tabindex="0" aria-label="Вращение мышью или стрелками. Масштаб колёсиком или клавишами плюс и минус. Home возвращает исходный ракурс."></canvas>
+<output id="message" role="status">Загрузка моделей…</output>
+<div id="angle" aria-hidden="true"></div>
+<div role="group" class="zoom" aria-label="Камера">
+<button id="plus" aria-label="Приблизить" title="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="minus" aria-label="Отдалить" title="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="reset" aria-label="Сбросить ракурс" title="Сбросить ракурс"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6"/></svg></button>
+</div>
+<aside id="panel" aria-label="Настройки модели">
+<div class="toggles">
+<button id="hair">Волосы</button><button id="frames">Очки</button>
+</div>
+<label class="slider"><span>Свет</span><output id="lightVal"></output>
+<input id="light" type="range" min="-145" max="145" value="-42"></label>
+<fieldset id="pose">
+<legend>Мимика</legend>
+<label class="slider"><span>Взгляд</span><output></output><input type="range" min="-24" max="24" data-shape="Gaze"></label>
+<label class="slider"><span>Левое веко</span><output></output><input type="range" data-shape="Blink_L"></label>
+<label class="slider"><span>Правое веко</span><output></output><input type="range" data-shape="Blink_R"></label>
+<label class="slider"><span>Подъём бровей</span><output></output><input type="range" data-shape="BrowUp"></label>
+<label class="slider"><span>Улыбка</span><output></output><input type="range" data-shape="Smile"></label>
+<label class="slider"><span>Открытие рта</span><output></output><input type="range" data-shape="JawOpen"></label>
+<button id="neutral">Сбросить мимику</button>
+</fieldset>
+</aside>
+</section>
+<footer>
+<div id="hint">Потяни, чтобы повернуть</div>
+<div role="group" class="views" aria-label="Ракурс">
+<button data-view="front">Анфас</button><button data-view="three">Три четверти</button>
+<button data-view="side">Профиль</button><button data-view="full">В рост</button>
+</div>
+<button id="settings" aria-expanded="false" aria-controls="panel" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg><span>Настройки</span></button>
+</footer>
+</main>
+{{models}}
+<script type="text/x-template">{{script}}</script>
+</body>
+</html>

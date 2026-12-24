@@ -27,6 +27,10 @@ var sit := 0.0
 var seat_depth := .55
 var seat_height := .46
 var steps: Array[Vector3] = []
+var last_step := [-1.,-1.]
+var last_z := [0.,0.]
+var correction := [0.,0.]
+var travel := 0.
 
 func _at(pivot: Vector3, dest: Vector3, rot: Basis) -> Transform3D:
 	return Transform3D(rot, dest - rot * pivot)
@@ -67,6 +71,17 @@ func _foot(i: int, step: float, stride: float) -> Transform3D:
 		z -= lerpf(.012,.137,running)*swing*swing*sin(TAU*t)
 		pitch = lerpf(toe,heel,smoothstep(.19,.89,t)) + lerpf(.13,.25,running)*sin(PI*smoothstep(0.,.49,t))
 		lift = swing*swing*lerpf(.093,.305,running)*(1.+.42*cos(PI*t))
+	# Integrate the planted shoe by actual floor travel. A changing stride
+	# (Shift) must not pull the sole along the ground. Release in swing.
+	if gait<.99 or absf(turn)>.15 or step<last_step[i]:
+		correction[i] = 0.
+		last_step[i] = -1.
+	if gait>=.99 and absf(turn)<=.15:
+		if last_step[i]>=0. and step<contact:
+			correction[i] = clampf(last_z[i]-travel-z,-.14,.14)
+		z += correction[i]*(1.-smoothstep(contact,1.,step))
+		last_step[i] = step
+		last_z[i] = z
 	var roll := pitch*gait
 	# Rotate around the heel / ball of the foot instead of the ankle.
 	var sole := Vector3(0,-.098,.166 if roll > 0 else -.083)
@@ -133,6 +148,7 @@ func _arm(i: int, chest: Transform3D, cycle: float) -> void:
 	pose["hand"+suffix] = _at(WRIST[i],wrist,hand)
 
 func advance(delta: float, speed: float, angular_speed: float) -> void:
+	travel = speed*delta
 	time += delta
 	turn = lerpf(turn,clampf(angular_speed/6.,-1.,1.),1.-exp(-8.*delta))
 	running = move_toward(running,smoothstep(1.7,4.2,speed),delta*3.9)

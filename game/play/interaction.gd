@@ -42,7 +42,7 @@ func setup(room: Node3D) -> void:
 				seat.position.z = .32
 			seats.append(seat)
 
-func _nearest(pos: Vector3) -> void:
+func _nearest(pos: Vector3, forward: Vector3) -> void:
 	focus = null
 	caption = ""
 	var best := 1.52
@@ -51,6 +51,9 @@ func _nearest(pos: Vector3) -> void:
 		if local.z > -.32 or absf(local.x) > 1.25:
 			continue
 		var distance := Vector2(local.x,local.z+.57).length()
+		if distance>1.52:
+			continue
+		distance -= .75*maxf(0.,forward.dot(seat.global_basis.z))
 		if distance < best:
 			best = distance
 			focus = seat
@@ -63,6 +66,9 @@ func _nearest(pos: Vector3) -> void:
 		if here.z<.03 or here.x>.32:
 			continue
 		var distance := Vector2(here.x+.72,here.z-.48).length()
+		if distance>1.52:
+			continue
+		distance -= .75*maxf(0.,forward.dot(-frame.basis.z))
 		if distance<best:
 			best = distance
 			focus = hinge
@@ -103,7 +109,7 @@ func steer(actor: CharacterBody3D, delta: float, desired: Vector3) -> Vector3:
 	requested = false
 	age += delta
 	if stage == Stage.FREE:
-		_nearest(actor.global_position)
+		_nearest(actor.global_position,actor.model.global_basis.z)
 		if not use or not focus:
 			return desired
 		_start(motion)
@@ -112,7 +118,7 @@ func steer(actor: CharacterBody3D, delta: float, desired: Vector3) -> Vector3:
 		offset.y = 0.
 		if age>3.0:
 			_change(Stage.FREE)
-		elif offset.length()>.028:
+		elif offset.length()>.01 or actor.velocity.length()>.14:
 			return offset.normalized()*minf(1.38,minf(sqrt(15.*offset.length()),9.*offset.length()))
 		else:
 			_change(Stage.ALIGN)

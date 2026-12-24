@@ -53,6 +53,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	distance = clampf(distance, PORTRAIT, WIDE)
 	get_viewport().set_input_as_handled()
 
+func reset_obstacles() -> void:
+	_probe.exclude = [get_parent().get_rid()]
+	_tight = 0.
+	_arm = 3.65
+	_zoom = _arm
+
 func ignore_body(body: CollisionObject3D) -> void:
 	var excluded := _probe.exclude
 	excluded.append(body.get_rid())

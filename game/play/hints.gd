@@ -71,7 +71,7 @@ func _process(delta: float) -> void:
 	_legend = move_toward(_legend, help_target, 5.*delta)
 	_reveal = move_toward(_reveal, action_target, 7.*delta)
 	queue_redraw()
-	if _time >= TITLE and _time >= _help_until and _legend == 0. and _reveal == action_target:
+	if _time >= TITLE and (_time >= _help_until or is_inf(_help_until)) and _legend == help_target and _reveal == action_target:
 		set_process(false)
 
 func _draw() -> void:

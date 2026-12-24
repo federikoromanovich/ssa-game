@@ -73,9 +73,23 @@ func run() -> void:
 		key(KEY_E,false)
 		await wait_frames(85)
 		check(head.to_global(Vector3(0,1.58,.04)).y > 1.5, "Stand up")
+	# Trigger E at the approach point while sprinting along the bench.
+	player.position = Vector3(2.12,.01,15.95)
+	key(KEY_W,true)
+	key(KEY_SHIFT,true)
+	await wait_frames(40)
+	key(KEY_E,true)
+	key(KEY_E,false)
+	key(KEY_SHIFT,false)
+	key(KEY_W,false)
+	await wait_frames(192)
+	check(absf(player.position.z-14.)<.08 and player.get_node("Sus/sus_army/Head").to_global(Vector3.UP*1.58).y<1.3, "Stop before sitting from sprint")
 	key(KEY_2,true)
 	key(KEY_2,false)
 	await wait_frames(8)
+	player.position = Vector3(-2.31,.005,-3.23)
+	await wait_frames(4)
+	check(world.hints.caption=="Открыть дверь","Look at locker when near the bench")
 	var doors := [Vector3(-2.2,.01,-3.78),Vector3(2.2,.01,-3.78),Vector3(0,.01,3.78)]
 	for i in doors.size():
 		var door := world.get_node_or_null("Hall/Hinge%d"%(i+1)) as Node3D
@@ -102,6 +116,18 @@ func run() -> void:
 			check(contacts>25 and miss<.027, "Hand remains on handle")
 			var goal := closed.basis*Basis(Vector3.UP,1.4 if opening else 0.)
 			check(door.global_basis.is_equal_approx(goal), "Door motion " + str(opening))
+	for spot in [Vector3(-2.78,0,-.49),Vector3(-2.78,0,3.12),Vector3(-2.78,0,-3.12),Vector3(2.78,0,0),Vector3(2.78,0,2.98)]:
+		player.position=spot
+		player.get_node("Sus").rotation.y = signf(spot.x)*PI*.5
+		await wait_frames(5)
+		check(world.hints.caption=="Сесть","Gym bench prompt at " + str(spot))
+		key(KEY_E,true)
+		key(KEY_E,false)
+		await wait_frames(162)
+		check(world.hints.caption=="Встать","Gym bench " + str(spot))
+		key(KEY_E,true)
+		key(KEY_E,false)
+		await wait_frames(85)
 	key(KEY_3,true)
 	key(KEY_3,false)
 	await wait_frames(20)

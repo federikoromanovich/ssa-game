@@ -46,7 +46,7 @@ func run() -> void:
 			185,305: tap(KEY_E)
 			355:
 				world.visit(1)
-				actor.position = Vector3(-2.31,.005,-3.23)
+				actor.position = Vector3(-2.22,.005,-3.80)
 			371,473: tap(KEY_E)
 			585:
 				world.visit(2)
@@ -63,14 +63,14 @@ func run() -> void:
 		elif i<355:
 			var a := smoothstep(169.,256.,t)
 			var b := smoothstep(283.,345.,t)
-			var distance := 3.64-1.10*(a-b)
+			var distance := 3.69-.6*(a-b)
 			var angle := .13+.71*a+.86*b
 			var pivot := focus+Vector3(.49*actor.motion.sit,1.-.145*actor.motion.sit,0)
 			shot(pivot+Vector3(-cos(angle)*distance,.64,sin(angle)*distance),pivot,46.)
 		elif i<585:
 			var a := smoothstep(381.,487.,t)
 			var pivot := Vector3(-2.,1.04,-4.24)
-			var angle := 1.17-1.51*a+.71*smoothstep(481.,584.,t)
+			var angle := 1.03-1.41*a+.71*smoothstep(481.,584.,t)
 			var distance := 2.98-.95*sin(PI*a)
 			shot(pivot+Vector3(distance*sin(angle),.45,distance*cos(angle)),pivot,47.)
 		else:

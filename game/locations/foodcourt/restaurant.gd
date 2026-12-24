@@ -39,11 +39,12 @@ const PIVOTS := [Vector3(0,1.475,.014), Vector3(0,1.606,.015), Vector3(0,1.512,.
 var elapsed := 0.0
 var attention := 0.0
 var glance := 0.0
+var visitor_target: Node3D
 
 
 func _process(delta: float) -> void:
 	elapsed = fmod(elapsed+delta,TAU*100.0)
-	var view := get_viewport().get_camera_3d()
+	var view := visitor_target if is_instance_valid(visitor_target) else get_viewport().get_camera_3d()
 	if view:
 		var visitor := actors[0].to_local(view.global_position)
 		var aim := 0.0

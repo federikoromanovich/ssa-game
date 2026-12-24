@@ -2,7 +2,8 @@ config_version=5
 
 [application]
 config/name="С.С.А"
-run/main_scene="res://locations/gym/walk.tscn"
+run/main_scene="res://play/third_person.tscn"
+run/main_scene.gym_preview="res://locations/gym/walk.tscn"
 run/main_scene.embankment="res://locations/embankment/walk.tscn"
 run/main_scene.foodcourt="res://locations/foodcourt/walk.tscn"
 run/main_scene.dialogue_demo="res://ui/dialogue/demo.tscn"

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/dialogue/stage.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://ui/dialogue/conversation.tscn" id="2"]
+
+[node name="DialogueDemo" type="Node"]
+[node name="Stage" parent="." instance=ExtResource("1")]
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 15
+[node name="Conversation" parent="Screen" instance=ExtResource("2")]

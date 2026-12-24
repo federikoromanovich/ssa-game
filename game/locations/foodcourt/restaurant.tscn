@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://locations/foodcourt/restaurant.glb" id="1_bank"]
+[ext_resource type="PackedScene" path="res://locations/foodcourt/bounds.tscn" id="2_bounds"]
+[ext_resource type="Script" path="res://locations/foodcourt/restaurant.gd" id="3_cafe"]
+
+[ext_resource type="Shader" path="res://locations/foodcourt/polish.gdshader" id="4_gloss"]
+[ext_resource type="Texture2D" path="res://locations/foodcourt/restaurant_oak.png" id="5_oak"]
+[ext_resource type="Texture2D" path="res://locations/foodcourt/restaurant_grain.png" id="6_grain"]
+[ext_resource type="Texture2D" path="res://locations/foodcourt/restaurant_fibers.png" id="7_normal"]
+
+[sub_resource type="ShaderMaterial" id="Polish"]
+shader = ExtResource("4_gloss")
+shader_parameter/parquet = ExtResource("5_oak")
+shader_parameter/orm = ExtResource("6_grain")
+shader_parameter/normal_tex = ExtResource("7_normal")
+
+[sub_resource type="Environment" id="Afternoon"]
+background_mode = 1
+background_color = Color(0.82,0.87,1,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.96,0.905,0.865,1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.49
+tonemap_mode = 2
+tonemap_white = 4.65
+tonemap_exposure = 1.0
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.67
+glow_blend_mode = 0
+glow_bloom = 0.004
+glow_hdr_threshold = 1.15
+
+[node name="Restaurant" type="Node3D"]
+script = ExtResource("3_cafe")
+
+[node name="Model" parent="." instance=ExtResource("1_bank")]
+
+[node name="Parquet" parent="Model" index="0"]
+material_override = SubResource("Polish")
+
+[node name="Bounds" parent="." instance=ExtResource("2_bounds")]
+
+[node name="Midday" type="WorldEnvironment" parent="."]
+environment = SubResource("Afternoon")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.426,1.133,0)
+light_color = Color(1,0.897,0.748,1)
+light_energy = 2.96
+shadow_enabled = true
+shadow_bias = 0.018
+shadow_normal_bias = 0.66
+shadow_blur = 1.6
+directional_shadow_max_distance = 23.0
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.937
+
+[editable path="Model"]

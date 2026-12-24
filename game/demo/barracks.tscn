@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://demo/barracks.gd" id="1_barracks"]
+
+[node name="Barracks" type="Node3D"]
+process_mode = 1
+script = ExtResource("1_barracks")
+
+[node name="View" type="Camera3D" parent="."]
+position = Vector3(0.35, 1.59, 6.72)
+current = true
+fov = 58.0
+near = 0.045
+far = 65.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+light_color = Color(1, 0.843, 0.607, 1)
+light_energy = 2.85
+shadow_enabled = true
+shadow_bias = 0.022
+shadow_normal_bias = 0.56
+shadow_blur = 1.5
+directional_shadow_max_distance = 23.0
+directional_shadow_fade_start = 0.95

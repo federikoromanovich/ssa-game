@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://locations/embankment/quay.tscn" id="1_quay"]
+[ext_resource type="PackedScene" path="res://characters/sus/sus_army.glb" id="2_sus"]
+[ext_resource type="Script" path="res://ui/dialogue/stage.gd" id="3_stage"]
+
+[node name="Stage" type="Node3D"]
+script = ExtResource("3_stage")
+
+[node name="Quay" parent="." instance=ExtResource("1_quay")]
+
+[node name="Sus" parent="." instance=ExtResource("2_sus")]
+position = Vector3(-0.98, 0, 16.12)
+rotation = Vector3(0, 0.425, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0.39, 1.801, 18.07)
+rotation = Vector3(-0.133, 0.675, 0)
+current = true
+fov = 31.5
+near = 0.04
+
+[node name="Key" type="OmniLight3D" parent="."]
+position = Vector3(-0.71, 2.45, 17.33)
+light_color = Color(1, 0.794, 0.625, 1)
+light_energy = 3.0
+light_size = 0.32
+light_specular = 0.22
+light_cull_mask = 32
+omni_range = 3.65
+omni_attenuation = 1.6
+
+[node name="Rim" type="OmniLight3D" parent="."]
+position = Vector3(-0.49, 2.05, 15.16)
+light_color = Color(0.45, 0.746, 1, 1)
+light_energy = 6.4
+light_size = 0.15
+light_specular = 0.50
+light_cull_mask = 32
+omni_range = 3.25
+omni_attenuation = 1.7

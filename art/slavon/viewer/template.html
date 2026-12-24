@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url=../Slavon.html" data-source-only>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Славон 1.2 · С.С.А</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1f2928;--muted:#4b5755;--accent:#b3462b;--edge:clamp(16px,4vw,72px);--mist:#ffffffcd;--line:#25312f21}
+body{margin:0;color:var(--ink);font:500 15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#e5e6df}
+main{position:relative;isolation:isolate;height:100vh;height:100dvh;min-height:320px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fffef9,#edede7 53%,#d1d6d2)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+header{top:max(env(safe-area-inset-top),min(4vh,var(--edge)))}
+footer{bottom:max(env(safe-area-inset-bottom),min(4vh,var(--edge)));justify-content:center}
+.caption{display:flex;align-items:center;gap:12px;font:600 12px/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.11em}
+.caption::before{content:"";width:21px;height:12px;background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 8px);transform:skew(-22deg)}
+h1{font-size:clamp(48px,6.6vw,104px);font-weight:690;letter-spacing:-.075em;margin:.1em 0 .11em -.05em;line-height:1}
+.bio{font-size:clamp(14px,1.3vw,18px);font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--muted)}
+.group{display:flex;align-items:center;gap:2px;box-shadow:0 6px 22px #14281008;border-radius:28px;padding:4px;background:var(--mist);backdrop-filter:blur(16px);border:1px solid #fff9;pointer-events:auto}
+button{color:inherit;border:0;cursor:pointer;background:transparent;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:550;letter-spacing:-.015em;padding:0 20px;border-radius:24px;white-space:nowrap}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+button:hover{background:var(--line)}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+button.icon{padding:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.shadow{position:absolute;transform:translate(-50%,-50%);background:radial-gradient(ellipse closest-side,#151f2370,transparent 96%);pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,calc(-100% - 10px));pointer-events:none;white-space:nowrap;letter-spacing:.03em;font:600 12px/1.4 ui-monospace,Menlo,monospace;padding-bottom:5px;border-bottom:2px solid var(--accent)}
+#status{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);text-align:center;max-width:340px}
+.clean header,.clean footer,.clean .tag{display:none}
+@media(max-width:850px){.caption{font-size:10px;gap:8px}.group{font-size:14px}button{padding:0 15px}h1{font-size:48px}}
+@media(max-width:650px){header{top:max(env(safe-area-inset-top),18px)}footer{bottom:max(env(safe-area-inset-bottom),16px)}.group{font-size:13px;padding:3px}button{padding:0 12px}.bio{font-size:13px}h1{font-size:40px}.caption{font-size:9px;letter-spacing:.06em}.caption:before{width:13px;height:10px}button svg{width:18px;height:18px}.frame svg{display:none}.tag{font-size:11px}}
+@media(max-width:470px){:root{--edge:12px}button{padding:0 9px}.group{font-size:12px}button.icon{min-width:38px}}
+@media(max-width:390px){button{padding:0 6px}.group{gap:0}button.icon{min-width:36px}h1{font-size:36px}}
+@media(max-width:359px){.frame{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:18px}.frame button{border-radius:14px}}
+@media(max-height:500px) and (orientation:landscape){header{top:12px}footer{bottom:12px}h1{font-size:36px}.frame svg{display:none}.group{font-size:12px}button{padding:0 12px}.bio{font-size:13px}.caption{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<div class="shadow" id="floor-slavon" hidden></div>
+<div class="shadow" id="floor-sus" hidden></div>
+<canvas tabindex="0" aria-label="Славон. Для вращения проведите по модели или используйте стрелки. Для масштаба используйте колесо, плюс и минус. Сброс клавишей Home."></canvas>
+<div id="status" role="status">Загрузка моделей…</div>
+<header>
+<div class="card"><div class="caption">С.С.А &nbsp; / &nbsp; 02 &nbsp; · &nbsp; 1.2</div><h1>Славон</h1><div class="bio" aria-live="polite">150 см &nbsp;·&nbsp; 42 кг</div></div>
+<div class="group camera" role="group" aria-label="Камера">
+<button class="icon" id="minus" aria-label="Отдалить" title="Отдалить"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button class="icon" id="plus" aria-label="Приблизить" title="Приблизить"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button class="icon" id="reset" aria-label="Сбросить ракурс" title="Сбросить ракурс"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.8 7M3 4v7h7"/></svg></button>
+</div>
+</header>
+<div id="tag-slavon" class="tag" hidden>Славон · 150 см</div>
+<div id="tag-sus" class="tag" hidden>Сус · 184 см</div>
+<footer>
+<div class="group frame" role="group" aria-label="Ракурс">
+<button aria-pressed="false" data-view="full"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4M9 10h6m-3 0v7"/><circle cx="12" cy="6" r="1.2"/></svg>В рост</button>
+<button aria-pressed="true" data-view="portrait"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>Портрет</button>
+<button aria-pressed="false" data-view="tattoo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 21 5-5m0 0c-1-8 7-13 13-13 0 6-5 14-13 13Zm0 0 8-8m-4 4v-4m0 4h4"/></svg>Татуировка</button>
+<button aria-pressed="false" data-view="compare"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 20v-1a4 4 0 0 0-8 0v1m21 0v-4a5 5 0 0 0-10 0v4"/><circle cx="5" cy="10" r="2.5"/><circle cx="17" cy="5.5" r="3"/></svg>Рядом с Сусом</button>
+</div>
+</footer>
+</main>
+<script type="application/octet-stream" id="slavon">{{slavon}}</script>
+<script type="application/octet-stream" id="sus">{{sus}}</script>
+<script type="text/x-template">/* {{three.LICENSE}} */
+{{three.min.js}}
+</script>
+<script type="text/x-template">{{viewer.js}}</script>
+</body>
+</html>

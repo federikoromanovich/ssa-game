@@ -1,0 +1,254 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="Box0"]
+size = Vector3(16.4, 0.22, 14.4)
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(0.3, 4.7, 14.2)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(16, 4.7, 0.3)
+
+[sub_resource type="BoxShape3D" id="Box3"]
+size = Vector3(3.54, 3.47, 0.48)
+
+[sub_resource type="BoxShape3D" id="Box4"]
+size = Vector3(0.39, 0.49, 14)
+
+[sub_resource type="BoxShape3D" id="Box5"]
+size = Vector3(0.215, 1.48, 10.2)
+
+[sub_resource type="BoxShape3D" id="Box6"]
+size = Vector3(12.88, 1.035, 3.8)
+
+[sub_resource type="BoxShape3D" id="Box7"]
+size = Vector3(1.41, 1.65, 0.774)
+
+[sub_resource type="BoxShape3D" id="Box8"]
+size = Vector3(0.61, 4.36, 0.697)
+
+[sub_resource type="BoxShape3D" id="Box9"]
+size = Vector3(0.515, 0.57, 0.515)
+
+[sub_resource type="BoxShape3D" id="Box10"]
+size = Vector3(0.76, 2.067, 0.535)
+
+[sub_resource type="BoxShape3D" id="Box11"]
+size = Vector3(0.9, 0.755, 1.5)
+
+[sub_resource type="BoxShape3D" id="Box12"]
+size = Vector3(0.9, 0.755, 0.9)
+
+[sub_resource type="BoxShape3D" id="Box13"]
+size = Vector3(0.529, 0.842, 0.488)
+
+[sub_resource type="BoxShape3D" id="Box14"]
+size = Vector3(0.6, 1.69, 0.47)
+
+[node name="Bounds" type="Node3D"]
+
+[node name="Solids" type="StaticBody3D" parent="."]
+
+[node name="Ground" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0.0000, -0.1100, 0.0000)
+shape = SubResource("Box0")
+
+[node name="Wall0" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-8.1500, 2.3500, 0.0000)
+shape = SubResource("Box1")
+
+[node name="Limit0" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0.0000, 2.3500, -7.1500)
+shape = SubResource("Box2")
+
+[node name="Wall1" type="CollisionShape3D" parent="Solids"]
+position = Vector3(8.1500, 2.3500, 0.0000)
+shape = SubResource("Box1")
+
+[node name="Limit1" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0.0000, 2.3500, 7.1500)
+shape = SubResource("Box2")
+
+[node name="Door" type="CollisionShape3D" parent="Solids"]
+position = Vector3(6.2500, 1.7350, -6.7600)
+shape = SubResource("Box3")
+
+[node name="Sill" type="CollisionShape3D" parent="Solids"]
+position = Vector3(7.8000, 0.2450, 0.0000)
+shape = SubResource("Box4")
+
+[node name="Wainscot" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-7.8900, 0.7400, 1.9000)
+shape = SubResource("Box5")
+
+[node name="Bar" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-1.5600, 0.5175, -5.1000)
+shape = SubResource("Box6")
+
+[node name="Showcase" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-1.3500, 0.8250, -3.5900)
+shape = SubResource("Box7")
+
+[node name="Garland0" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-7.1500, 2.1800, -3.0320)
+shape = SubResource("Box8")
+
+[node name="Garland1" type="CollisionShape3D" parent="Solids"]
+position = Vector3(4.1060, 2.1800, -3.0320)
+shape = SubResource("Box8")
+
+[node name="Plant0" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-7.3800, 0.2850, 1.9200)
+shape = SubResource("Box9")
+
+[node name="Plant1" type="CollisionShape3D" parent="Solids"]
+position = Vector3(4.3600, 0.2850, -2.6200)
+shape = SubResource("Box9")
+
+[node name="Plant2" type="CollisionShape3D" parent="Solids"]
+position = Vector3(7.3600, 0.2850, 0.4100)
+shape = SubResource("Box9")
+
+[node name="Plant3" type="CollisionShape3D" parent="Solids"]
+position = Vector3(7.3600, 0.2850, 3.8300)
+shape = SubResource("Box9")
+
+[node name="Plant4" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-4.4500, 0.2850, 6.4500)
+shape = SubResource("Box9")
+
+[node name="Plant5" type="CollisionShape3D" parent="Solids"]
+position = Vector3(3.7200, 0.2850, 6.4500)
+shape = SubResource("Box9")
+
+[node name="Kiosk0" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0.1000, 1.0335, -1.5200)
+shape = SubResource("Box10")
+
+[node name="Kiosk1" type="CollisionShape3D" parent="Solids"]
+position = Vector3(2.2000, 1.0335, -1.5200)
+shape = SubResource("Box10")
+
+[node name="Table01" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-6.0700, 0.3775, 0.1500)
+shape = SubResource("Box11")
+
+[node name="Table02" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-6.0700, 0.3775, 3.5400)
+shape = SubResource("Box12")
+
+[node name="Table03" type="CollisionShape3D" parent="Solids"]
+position = Vector3(5.9000, 0.3775, -1.2000)
+shape = SubResource("Box12")
+
+[node name="Table04" type="CollisionShape3D" parent="Solids"]
+position = Vector3(5.9000, 0.3775, 2.1000)
+shape = SubResource("Box11")
+
+[node name="Table05" type="CollisionShape3D" parent="Solids"]
+position = Vector3(5.9000, 0.3775, 5.2500)
+shape = SubResource("Box12")
+
+[node name="Table06" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-2.2800, 0.3775, 5.1600)
+shape = SubResource("Box11")
+
+[node name="Table07" type="CollisionShape3D" parent="Solids"]
+position = Vector3(1.7800, 0.3775, 5.1600)
+shape = SubResource("Box11")
+
+[node name="Chair01" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-6.8800, 0.4210, -0.2090)
+shape = SubResource("Box13")
+
+[node name="Chair02" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-6.7980, 0.4210, 0.5090)
+shape = SubResource("Box13")
+
+[node name="Chair03" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-5.2450, 0.4210, -0.2090)
+shape = SubResource("Box13")
+
+[node name="Chair04" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-5.3100, 0.4210, 0.5090)
+shape = SubResource("Box13")
+
+[node name="Chair05" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-6.8950, 0.4210, 3.5400)
+shape = SubResource("Box13")
+
+[node name="Chair06" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-5.1850, 0.4210, 3.5400)
+shape = SubResource("Box13")
+
+[node name="Chair07" type="CollisionShape3D" parent="Solids"]
+position = Vector3(5.0150, 0.4210, -1.2000)
+shape = SubResource("Box13")
+
+[node name="Chair08" type="CollisionShape3D" parent="Solids"]
+position = Vector3(6.6280, 0.4210, -1.2000)
+shape = SubResource("Box13")
+
+[node name="Chair09" type="CollisionShape3D" parent="Solids"]
+position = Vector3(5.1720, 0.4210, 1.7410)
+shape = SubResource("Box13")
+
+[node name="Chair10" type="CollisionShape3D" parent="Solids"]
+position = Vector3(5.0750, 0.4210, 2.4590)
+shape = SubResource("Box13")
+
+[node name="Chair11" type="CollisionShape3D" parent="Solids"]
+position = Vector3(6.6600, 0.4210, 1.7410)
+shape = SubResource("Box13")
+
+[node name="Chair12" type="CollisionShape3D" parent="Solids"]
+position = Vector3(6.7850, 0.4210, 2.4590)
+shape = SubResource("Box13")
+
+[node name="Chair13" type="CollisionShape3D" parent="Solids"]
+position = Vector3(5.1400, 0.4210, 5.2500)
+shape = SubResource("Box13")
+
+[node name="Chair14" type="CollisionShape3D" parent="Solids"]
+position = Vector3(6.7100, 0.4210, 5.2500)
+shape = SubResource("Box13")
+
+[node name="Chair15" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-3.0900, 0.4210, 4.8010)
+shape = SubResource("Box13")
+
+[node name="Chair16" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-3.0080, 0.4210, 5.5190)
+shape = SubResource("Box13")
+
+[node name="Chair17" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-1.4550, 0.4210, 4.8010)
+shape = SubResource("Box13")
+
+[node name="Chair18" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-1.5200, 0.4210, 5.5190)
+shape = SubResource("Box13")
+
+[node name="Chair19" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0.9550, 0.4210, 4.8010)
+shape = SubResource("Box13")
+
+[node name="Chair20" type="CollisionShape3D" parent="Solids"]
+position = Vector3(1.0200, 0.4210, 5.5190)
+shape = SubResource("Box13")
+
+[node name="Chair21" type="CollisionShape3D" parent="Solids"]
+position = Vector3(2.6650, 0.4210, 4.8010)
+shape = SubResource("Box13")
+
+[node name="Chair22" type="CollisionShape3D" parent="Solids"]
+position = Vector3(2.5900, 0.4210, 5.5190)
+shape = SubResource("Box13")
+
+[node name="Guest" type="CollisionShape3D" parent="Solids"]
+position = Vector3(2.1600, 0.8450, -0.8510)
+shape = SubResource("Box14")
+
+[node name="Visitor" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-4.4400, 0.8450, -1.6200)
+shape = SubResource("Box14")

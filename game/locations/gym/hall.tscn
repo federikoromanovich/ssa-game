@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://locations/gym/university_gym.glb" id="1_model"]
+[ext_resource type="Shader" path="res://locations/gym/varnish.gdshader" id="2_lacquer"]
+[ext_resource type="Texture2D" path="res://locations/gym/university_gym_court.png" id="3_parquet"]
+[ext_resource type="Texture2D" path="res://locations/gym/university_gym_varnish.png" id="4_orm"]
+
+[sub_resource type="ShaderMaterial" id="Varnish"]
+shader = ExtResource("2_lacquer")
+shader_parameter/parquet = ExtResource("3_parquet")
+shader_parameter/orm = ExtResource("4_orm")
+
+[sub_resource type="Environment" id="Day"]
+background_mode = 1
+background_color = Color(0.69, 0.838, 1, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.826, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.47
+tonemap_mode = 2
+tonemap_exposure = 0.98
+tonemap_white = 4.0
+fog_enabled = true
+fog_light_color = Color(0.87, 0.887, 1, 1)
+fog_density = 0.003
+fog_sun_scatter = 0.16
+
+[sub_resource type="BoxShape3D" id="Floor"]
+size = Vector3(8.4, 0.2, 10.4)
+
+[sub_resource type="BoxShape3D" id="Ends"]
+size = Vector3(8.4, 5.55, 0.2)
+
+[sub_resource type="BoxShape3D" id="Sides"]
+size = Vector3(0.37, 5.55, 10)
+
+[sub_resource type="BoxShape3D" id="Door"]
+size = Vector3(1.84, 2.2, 0.16)
+
+[sub_resource type="BoxShape3D" id="StallBars"]
+size = Vector3(1.65, 2.45, 0.3)
+
+[sub_resource type="BoxShape3D" id="Bench"]
+size = Vector3(0.38, 0.46, 2.7)
+
+[sub_resource type="BoxShape3D" id="SideSeat"]
+size = Vector3(0.38, 0.46, 2.56)
+
+[sub_resource type="BoxShape3D" id="ShortSeat"]
+size = Vector3(0.38, 0.46, 2.22)
+
+[sub_resource type="BoxShape3D" id="Cart"]
+size = Vector3(0.7, 0.98, 1.19)
+
+[sub_resource type="SphereShape3D" id="Ball"]
+radius = 0.12
+
+[sub_resource type="BoxShape3D" id="Mats"]
+size = Vector3(2, 0.79, 1.07)
+
+[node name="Hall" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Parquet" parent="Model" index="5"]
+material_override = SubResource("Varnish")
+
+[node name="Campus" parent="Model" index="8"]
+lod_bias = 128.0
+
+[node name="Day" type="WorldEnvironment" parent="."]
+environment = SubResource("Day")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.592, -1.181, 0)
+light_color = Color(1, 0.884, 0.666, 1)
+light_energy = 4.1
+shadow_enabled = true
+shadow_bias = 0.014
+shadow_normal_bias = 0.68
+shadow_blur = 1.75
+directional_shadow_mode = 2
+directional_shadow_max_distance = 13.5
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.96
+
+[node name="NorthWindows" type="OmniLight3D" parent="."]
+position = Vector3(-3.48, 3.55, -2.54)
+light_color = Color(0.81, 0.933, 1, 1)
+light_energy = 3.0
+light_specular = 0.16
+omni_range = 6.7
+omni_attenuation = 0.72
+
+[node name="SouthWindows" type="OmniLight3D" parent="."]
+position = Vector3(-3.48, 3.55, 2.54)
+light_color = Color(0.81, 0.933, 1, 1)
+light_energy = 3.0
+light_specular = 0.16
+omni_range = 6.7
+omni_attenuation = 0.72
+
+[node name="ParquetBounce" type="OmniLight3D" parent="."]
+position = Vector3(1.12, 1.89, -0.5)
+light_color = Color(1, 0.813, 0.582, 1)
+light_energy = 2.35
+light_specular = 0.0
+omni_range = 8.3
+omni_attenuation = 0.81
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="Parquet" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, -0.1, 0)
+shape = SubResource("Floor")
+
+[node name="Ceiling" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 5.65, 0)
+shape = SubResource("Floor")
+
+[node name="North" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 2.775, -5.1)
+shape = SubResource("Ends")
+
+[node name="South" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 2.775, 5.1)
+shape = SubResource("Ends")
+
+[node name="West" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-4, 2.775, 0)
+shape = SubResource("Sides")
+
+[node name="East" type="CollisionShape3D" parent="Solid"]
+position = Vector3(4, 2.775, 0)
+shape = SubResource("Sides")
+
+[node name="Locker" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-2.18, 1.1, -4.92)
+shape = SubResource("Door")
+
+[node name="Storage" type="CollisionShape3D" parent="Solid"]
+position = Vector3(2.18, 1.1, -4.92)
+shape = SubResource("Door")
+
+[node name="Exit" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 1.1, 4.92)
+shape = SubResource("Door")
+
+[node name="Bars" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 1.225, -4.85)
+shape = SubResource("StallBars")
+
+[node name="WestSeats" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-3.48, 0.23, 0)
+shape = SubResource("Bench")
+
+[node name="EastSeats" type="CollisionShape3D" parent="Solid"]
+position = Vector3(3.48, 0.23, 0)
+shape = SubResource("Bench")
+
+[node name="WestSeatsNorth" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-3.48, 0.23, -3.12)
+shape = SubResource("SideSeat")
+
+[node name="WestSeatsSouth" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-3.48, 0.23, 3.12)
+shape = SubResource("SideSeat")
+
+[node name="EastSeatsSouth" type="CollisionShape3D" parent="Solid"]
+position = Vector3(3.48, 0.23, 2.66)
+shape = SubResource("ShortSeat")
+
+[node name="Cart" type="CollisionShape3D" parent="Solid"]
+position = Vector3(3.42, 0.49, -3.83)
+shape = SubResource("Cart")
+
+[node name="LooseBall" type="CollisionShape3D" parent="Solid"]
+position = Vector3(3.35, 0.121, -2.83)
+shape = SubResource("Ball")
+
+[node name="Mats" type="CollisionShape3D" parent="Solid"]
+position = Vector3(2.47, 0.395, 4.445)
+shape = SubResource("Mats")
+
+[editable path="Model"]
+

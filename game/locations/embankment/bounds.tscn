@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="Deck"]
+size = Vector3(6.8, 0.3, 50)
+
+[sub_resource type="BoxShape3D" id="Side"]
+size = Vector3(0.4, 4, 50.8)
+
+[sub_resource type="BoxShape3D" id="End"]
+size = Vector3(6.8, 4, 0.4)
+
+[sub_resource type="BoxShape3D" id="BenchBase"]
+size = Vector3(2, 0.46, 0.64)
+
+[sub_resource type="BoxShape3D" id="BenchBack"]
+size = Vector3(2, 0.46, 0.14)
+
+[node name="Bounds" type="Node3D"]
+
+[node name="Walkway" type="StaticBody3D" parent="."]
+
+[node name="Deck" type="CollisionShape3D" parent="Walkway"]
+position = Vector3(0, -0.15, 0)
+shape = SubResource("Deck")
+
+[node name="RiverSide" type="CollisionShape3D" parent="Walkway"]
+position = Vector3(-3.6, 1.85, 0)
+shape = SubResource("Side")
+
+[node name="LandSide" type="CollisionShape3D" parent="Walkway"]
+position = Vector3(3.6, 1.85, 0)
+shape = SubResource("Side")
+
+[node name="BridgeEnd" type="CollisionShape3D" parent="Walkway"]
+position = Vector3(0, 1.85, -25.2)
+shape = SubResource("End")
+
+[node name="SouthEnd" type="CollisionShape3D" parent="Walkway"]
+position = Vector3(0, 1.85, 25.2)
+shape = SubResource("End")
+
+[node name="Bench01" type="StaticBody3D" parent="." groups=["quay_benches"]]
+position = Vector3(2.76, 0, 14)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Base" type="CollisionShape3D" parent="Bench01"]
+position = Vector3(0, 0.23, 0)
+shape = SubResource("BenchBase")
+
+[node name="Back" type="CollisionShape3D" parent="Bench01"]
+position = Vector3(0, 0.69, 0.25)
+shape = SubResource("BenchBack")
+
+[node name="Seat" type="Marker3D" parent="Bench01"]
+position = Vector3(0, 0.46, 0)
+
+[node name="Approach" type="Marker3D" parent="Bench01"]
+position = Vector3(0, 0, -0.95)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Bench02" type="StaticBody3D" parent="." groups=["quay_benches"]]
+position = Vector3(-2.76, 0, -1.25)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Base" type="CollisionShape3D" parent="Bench02"]
+position = Vector3(0, 0.23, 0)
+shape = SubResource("BenchBase")
+
+[node name="Back" type="CollisionShape3D" parent="Bench02"]
+position = Vector3(0, 0.69, 0.25)
+shape = SubResource("BenchBack")
+
+[node name="Seat" type="Marker3D" parent="Bench02"]
+position = Vector3(0, 0.46, 0)
+
+[node name="Approach" type="Marker3D" parent="Bench02"]
+position = Vector3(0, 0, -0.95)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Bench03" type="StaticBody3D" parent="." groups=["quay_benches"]]
+position = Vector3(2.76, 0, -15)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Base" type="CollisionShape3D" parent="Bench03"]
+position = Vector3(0, 0.23, 0)
+shape = SubResource("BenchBase")
+
+[node name="Back" type="CollisionShape3D" parent="Bench03"]
+position = Vector3(0, 0.69, 0.25)
+shape = SubResource("BenchBack")
+
+[node name="Seat" type="Marker3D" parent="Bench03"]
+position = Vector3(0, 0.46, 0)
+
+[node name="Approach" type="Marker3D" parent="Bench03"]
+position = Vector3(0, 0, -0.95)
+rotation = Vector3(0, 3.1415927, 0)

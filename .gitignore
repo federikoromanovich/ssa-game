@@ -1,0 +1,17 @@
+/dev-library/
+/game/.godot/
+/exports/
+/.playwright-mcp/
+/.codex/config.toml
+node_modules/
+__pycache__/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+/art/npc/NPC.html
+/art/slavon/Slavon.html
+/art/sus/Sus.html
+# Stored in cloud/ as two verified parts for GitHub.
+/game/locations/foodcourt/restaurant.glb

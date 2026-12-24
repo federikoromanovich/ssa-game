@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://locations/foodcourt/restaurant.tscn" id="1_restaurant"]
+[ext_resource type="Script" path="res://locations/gym/walk.gd" id="2_walk"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.29
+height = 1.84
+
+[node name="Walk" type="Node3D"]
+
+[node name="Restaurant" parent="." instance=ExtResource("1_restaurant")]
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(-1.68, 0.02, 3.55)
+rotation = Vector3(0, 0.0, 0)
+script = ExtResource("2_walk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+position = Vector3(0, 0.92, 0)
+shape = SubResource("Capsule")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+position = Vector3(0, 1.607, 0)
+current = true
+rotation = Vector3(0.026, 0, 0)
+fov = 60.0
+near = 0.04

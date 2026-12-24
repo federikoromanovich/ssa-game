@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://locations/embankment/promenade.glb" id="1_bank"]
+[ext_resource type="PackedScene" path="res://locations/embankment/bounds.tscn" id="2_bounds"]
+[ext_resource type="Shader" path="res://locations/embankment/boards.gdshader" id="3_floor"]
+[ext_resource type="Texture2D" path="res://locations/embankment/promenade_wood.png" id="4_wood"]
+[ext_resource type="Texture2D" path="res://locations/embankment/promenade_grain.png" id="5_finish"]
+[ext_resource type="Texture2D" path="res://locations/embankment/promenade_fibers.png" id="6_norm"]
+[ext_resource type="Shader" path="res://locations/embankment/river.gdshader" id="7_river"]
+[ext_resource type="Shader" path="res://locations/embankment/skyline.gdshader" id="8_sky"]
+[ext_resource type="Texture2D" path="res://locations/embankment/promenade_skyline.png" id="9_city"]
+[ext_resource type="Script" path="res://locations/embankment/quay.gd" id="10_lighting"]
+
+[sub_resource type="ShaderMaterial" id="Boards"]
+shader = ExtResource("3_floor")
+shader_parameter/larch = ExtResource("4_wood")
+shader_parameter/grain = ExtResource("5_finish")
+shader_parameter/fibers = ExtResource("6_norm")
+
+[sub_resource type="ShaderMaterial" id="Water"]
+resource_local_to_scene = true
+shader = ExtResource("7_river")
+
+[sub_resource type="ShaderMaterial" id="Sky"]
+shader = ExtResource("8_sky")
+shader_parameter/panorama = ExtResource("9_city")
+
+[sub_resource type="Environment" id="Evening"]
+background_mode = 1
+background_color = Color(0.013, 0.045, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.715, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.33
+tonemap_mode = 2
+tonemap_exposure = 1.05
+tonemap_white = 5.0
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 1.33
+glow_bloom = 0.009
+glow_blend_mode = 0
+glow_hdr_threshold = 0.92
+fog_enabled = true
+fog_light_color = Color(0.13,0.229,0.46,1)
+fog_density = 0.0037
+
+[node name="Quay" type="Node3D"]
+script = ExtResource("10_lighting")
+
+[node name="Model" parent="." instance=ExtResource("1_bank")]
+
+[node name="Deck" parent="Model" index="0"]
+material_override = SubResource("Boards")
+
+[node name="River" parent="Model" index="12"]
+material_override = SubResource("Water")
+
+[node name="Skyline" parent="Model" index="13"]
+material_override = SubResource("Sky")
+
+[node name="Bounds" parent="." instance=ExtResource("2_bounds")]
+
+[node name="Night" type="WorldEnvironment" parent="."]
+environment = SubResource("Evening")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.727, -1.02, 0.12)
+light_color = Color(0.48,0.663,1,1)
+light_energy = 0.74
+shadow_enabled = true
+shadow_bias = 0.025
+shadow_normal_bias = 0.66
+shadow_blur = 1.35
+directional_shadow_max_distance = 36.0
+directional_shadow_blend_splits = true
+
+[node name="Mirror" type="SubViewport" parent="."]
+size = Vector2i(832, 468)
+render_target_update_mode = 2
+
+[node name="Camera3D" type="Camera3D" parent="Mirror"]
+cull_mask = 29
+current = true
+near = 0.06
+
+[editable path="Model"]

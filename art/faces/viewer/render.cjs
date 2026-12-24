@@ -71,10 +71,10 @@ async function run(){
         if(state.clay && !state.neutral) throw Error('Clay must use one grey material with no maps or vertex colour');
         if(state.actor!==key || state.clay!==(shot.mode==='clay')) throw Error('Wrong actor or material');
         if (custom) console.log(name||'test',state.shapes.join(', '));
-        await page.screenshot({path:target(key+'-'+(name||'test'))});
+        await page.screenshot({timeout:90000,path:target(key+'-'+(name||'test'))});
         if(errors.length) throw Error(errors.join('\n'));
       }
-      if(!custom) await board(browser,key,title);
+      if(!custom) await board(browser,key,key==='sus_civil' ? 'Сус до армии' : title);
     }
   } finally { await browser.close(); }
 }

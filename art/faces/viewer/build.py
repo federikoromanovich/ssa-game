@@ -9,23 +9,26 @@ HERE = Path(__file__).resolve().parent
 MODELS = HERE.parents[2] / "game" / "characters"
 LIB = HERE.parents[1] / "sus" / "viewer"
 HEROES = (("slavon", "Славон", 150, "slavon/slavon"), ("sus", "Сус", 184, "sus/sus_army"))
+SUITS = (("sus_civil", "До армии", 184, "sus/sus_civil"), ("sus", "В форме", 184, "sus/sus_army"))
 EXTRAS = (("soldier", "Солдат", 180, "npc/soldier"), ("civilian", "Прохожий", 174, "npc/civilian"))
 
 
 def pack():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--npc", action="store_true")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--npc", action="store_true")
+    choice.add_argument("--civil", action="store_true")
     parser.add_argument("--output", type=Path)
-    for key, _, _, path in HEROES + EXTRAS:
+    for key, _, _, path in HEROES + EXTRAS + SUITS[:1]:
         parser.add_argument("--" + key, type=Path, default=MODELS / (path + ".glb"))
     args = parser.parse_args()
-    pair = EXTRAS if args.npc else HEROES
-    output = args.output or HERE.parent / ("NPCFaces.html" if args.npc else "Faces.html")
+    pair = EXTRAS if args.npc else SUITS if args.civil else HEROES
+    output = args.output or HERE.parent / ("NPCFaces.html" if args.npc else "Civil.html" if args.civil else "Faces.html")
     html = (HERE / "template.html").read_text()
     html = "".join(line for line in html.splitlines(True) if "data-source-only" not in line)
     html = html.replace('<script type="text/x-template">', '<script>')
     html = html.replace("{{style}}", (HERE / "stage.css").read_text())
-    html = html.replace("{{title}}", " и ".join(item[1] for item in pair))
+    html = html.replace("{{title}}", "Сус до армии и в форме" if args.civil else " и ".join(item[1] for item in pair))
     for i, (key, name, height, _) in enumerate(pair):
         tag = f'<button data-actor="{key}" data-height="{height}">{name}</button>'
         html = html.replace("{{actor" + str(i) + "}}", tag)

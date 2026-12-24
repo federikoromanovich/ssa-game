@@ -6,6 +6,10 @@ const SkinProfile := preload("res://characters/skin_profile.gd")
 # Linear vertex colours supply hair and iris pigment. The head uses a PBR atlas.
 func _post_import(scene: Node) -> Object:
 	for instance in scene.find_children("*", "MeshInstance3D", true, false):
+		# Decimating a colour boundary turns the pupil into a diamond.
+		# Retain corneal polar rings at conversation and portrait distances.
+		if instance.name in [&"Eye_L", &"Eye_R"]:
+			instance.lod_bias = 20.0
 		var mesh: Mesh = instance.mesh
 		for i in mesh.get_surface_count():
 			var material := mesh.surface_get_material(i) as BaseMaterial3D

@@ -13,9 +13,10 @@ HTML содержит модели и рендерер. Откройте фай�
 ```sh
 python3 -B art/faces/viewer/build.py
 python3 -B art/faces/viewer/build.py --npc
+python3 -B art/faces/viewer/build.py --civil
 ```
 
-Получатся файлы art/faces/Faces.html и art/faces/NPCFaces.html. Флаги `--slavon`, `--sus`, `--soldier`, `--civilian` меняют пути к GLB. Для сохранения под другим именем используйте `--output`.
+Получатся файлы art/faces/Faces.html, art/faces/NPCFaces.html и art/faces/Civil.html. Флаги `--slavon`, `--sus`, `--soldier`, `--civilian` меняют пути к GLB. Для сохранения под другим именем используйте `--output`.
 
 ## Контрольные рендеры
 
@@ -24,6 +25,7 @@ python3 -B art/faces/viewer/build.py --npc
 ```sh
 node art/faces/viewer/render.cjs art/faces/Faces.html art/faces/proofs
 node art/faces/viewer/render.cjs art/faces/NPCFaces.html art/faces/proofs
+node art/faces/viewer/render.cjs art/faces/Civil.html art/faces/proofs sus_civil
 ```
 
 Для каждого персонажа сохраняются шесть кадров 1200 × 1356 и общая таблица 1880 × 1600. Для быстрой проверки на 600 × 678 задайте `PROOF_SCALE=1`. Используется ортографическая камера с углами 0°, 40° и 90°. Размер и положение камеры между рядами одинаковы. Скрипт проверяет, что в режиме глины остался один материал без карт и цветов вершин.

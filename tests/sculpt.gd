@@ -87,6 +87,8 @@ func check_motion(actor: Node, head: MeshInstance3D, key: String) -> void:
 	var left := actor.find_child("Eye_L", true, false) as Node3D
 	var right := actor.find_child("Eye_R", true, false) as Node3D
 	if left and right:
+		check((left as MeshInstance3D).lod_bias >= 10.0 and (right as MeshInstance3D).lod_bias >= 10.0,
+			key + " corneal detail")
 		var distance := left.global_position.distance_to(right.global_position)
 		check(distance > 0.04 and distance < 0.085, key + " distinct eye pivots")
 	head.transform = Transform3D(Basis(Vector3.UP, 0.28), Vector3(0.1, -0.3, 0.1))
@@ -186,6 +188,7 @@ func save_frame(folder: String, label: String) -> void:
 ## Use the same lighting and lens for the other actors, and a shared
 ## ground plane for comparing heights. The authored scenes remain unchanged.
 func capture_cast(folder: String) -> void:
+	root.msaa_2d = Viewport.MSAA_DISABLED
 	var stage := (load("res://characters/slavon/compare.tscn") as PackedScene).instantiate()
 	root.add_child(stage)
 	stage.get_node("Slavon").free()
@@ -207,5 +210,7 @@ func capture_cast(folder: String) -> void:
 		camera.size = 0.316 if i == 2 else 0.378
 		camera.position = Vector3(actor.position.x, eye.global_position.y - 0.028, 3.0)
 		actor.rotation.y = -0.36 if i % 2 == 0 else 0.36
+		await process_frame
+		await process_frame
 		save_frame(folder, ACTORS[i].get_file())
 	stage.free()

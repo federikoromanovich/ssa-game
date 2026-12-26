@@ -1,6 +1,7 @@
 extends Node3D
 ## Ceiling lamps and the soft wash behind the counter.
 func _ready() -> void:
+	add_child(preload("mall.gd").new())
 	for x in [-5.62,-2.62,0.26,2.4]:
 		lamp(x,3.012,-3.14,3.15,3.45)
 	for x in [-5.74,-1.92,1.62]:
